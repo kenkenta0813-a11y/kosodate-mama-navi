@@ -47,6 +47,15 @@ class MainActivity : Activity() {
         }
         val scroll = ScrollView(this)
         scroll.addView(root)
+        scroll.setOnApplyWindowInsetsListener { view, insets ->
+            val topInset = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                insets.getInsets(android.view.WindowInsets.Type.statusBars()).top
+            } else {
+                insets.systemWindowInsetTop
+            }
+            view.setPadding(view.paddingLeft, topInset, view.paddingRight, view.paddingBottom)
+            insets
+        }
         setContentView(scroll)
         label(root, title, 24f, accent)
         return root
